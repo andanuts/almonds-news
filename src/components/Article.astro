@@ -18,7 +18,7 @@ const ld = [{ '@type': post.kind === 'news' ? 'NewsArticle' : 'Article', headlin
     <main>
       <h1>{post.title}</h1>
       <p class="stand">{post.summary}</p>
-      <p class="by">By <a href={`/author/${post.author}`}><strong>{a.name}</strong></a>. {post.kind === 'guides' ? 'Last updated' : 'Published'} <time datetime={post.updatedDate.toISOString()}>{fmtDate(post.updatedDate)}</time>{post.sponsor && <strong>. Sponsored by {post.sponsor}</strong>}</p>
+      <p class="by">By <a href={`/author/${post.author}`}><strong>{a.name}</strong></a>. {post.kind === 'guides' ? 'Last updated' : 'Published'} <time datetime={post.updatedDate.toISOString()}>{fmtDate(post.updatedDate)}</time>{post.sponsor && <strong>. Sponsored by {post.sponsor}</strong>}<span class="made"><a href="/how-we-work">Compiled with AI tools</a></span></p>
       {post.image && <Photo k={post.image} eager />}
       {post.points && <section class="short"><h2>In short</h2><ul>{post.points.map((p) => <li>{p}</li>)}</ul></section>}
       <div class:list={['prose', post.kind === 'guides' && 'guide']}>{post.parts.map((p, i) => i % 2 ? <Chart name={p} /> : <Fragment set:html={p} />)}</div>
