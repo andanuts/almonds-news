@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Chart from '../components/Chart.astro';
+import D from '../data/position-report.json';
+import C from '../data/calendar.json';
+import { fmtDate } from '../lib/posts.js';
+import { mlb, kt, pct, updown } from '../lib/format.js';
+import { SITE } from '../lib/site.js';
+const top = [['Crop receipts', D.receipts], ['Total shipments', D.ytd], ['Commitments', D.commitments], ['Uncommitted inventory', D.uncommitted]];
+const share = Math.round(D.destinations[0][2] / D.ytdExports.now * 100);
+const ld = [{ '@type': 'Dataset', name: `California almond shipments, exports and inventory, ${D.season}`, description: `Receipts, shipments, commitments, inventory and export destinations for California almonds, ${D.period}.`, url: `${SITE.url}/data`, temporalCoverage: '2026-08-01/2026-11-30', dateModified: D.released, creator: { '@type': 'Organization', name: 'Almond Board of California' }, publisher: { '@id': `${SITE.url}/#org` }, isBasedOn: D.source, spatialCoverage: 'California, United States', isAccessibleForFree: true }];
+---
+<Base title="California almonds in figures: shipments, exports, inventory" description={`California almond receipts, shipments, commitments, inventory and top export markets, ${D.month}, in pounds and tonnes.`} jsonld={ld} crumbs={[{ name: 'Data', url: '/data' }]}>
+  <main class="wrap" style="padding-top:24px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px"><div><h1>California almonds in figures</h1><p class="stand">{D.season} crop year, {D.period}</p></div><div class="toggle" role="group" aria-label="Units" hidden><button type="button" data-u="lb" aria-pressed="true">Million lb</button><button type="button" data-u="t" aria-pressed="false">Thousand tonnes</button></div></div>
+    <div class="figures" style="margin-top:28px;padding:22px 26px"><dl>{top.map(([n, v]) => <div><dt>{n}</dt><dd><b data-lb={mlb(v.now)} data-t={kt(v.now)}>{mlb(v.now)}</b>{updown(v.now, v.before)}</dd></div>)}</dl></div>
+    <section class="block"><h2>Ten largest export markets</h2><p style="margin:-12px 0 8px">{D.destinations[0][0]} alone takes {share}% of California's exports so far this season.</p>
+      <div class="scroll"><table><thead><tr><th scope="col">Destination, <span data-lb="million lb" data-t="thousand tonnes">million lb</span></th><th scope="col">{D.previousSeason}</th><th scope="col">{D.season}</th><th scope="col">Change</th></tr></thead><tbody>{D.destinations.map(([n, a, b]) => <tr><th scope="row">{n}</th><td data-lb={mlb(a)} data-t={kt(a)}>{mlb(a)}</td><td data-lb={mlb(b)} data-t={kt(b)}>{mlb(b)}</td><td><strong>{pct(b, a)}</strong></td></tr>)}</tbody></table></div></section>
+    <section class="block"><Chart name="monthly" /></section>
+    <div style="display:flex;flex-wrap:wrap;gap:40px 64px;padding-top:24px"><section style="flex:999 1 min(100%,440px)"><h2>Receipts by variety</h2><p style="margin:6px 0 0">Share of the crop received by the end of {D.month}. Seven main varieties shown.</p><Chart name="varieties" /></section>
+      <section id="calendar" class="box" style="flex:1 1 380px"><h2>Report calendar</h2><p>Release date and month covered</p><ul class="cal">{C.reports.map(([d, m]) => <li><strong>{fmtDate(new Date(d))}</strong><span>{m}</span></li>)}</ul></section></div>
+    <p class="src">Sources: <a href={D.source} rel="noopener">Almond Board of California, {D.month} Position Report</a> and <a href={C.source} rel="noopener">release schedule</a>. Kernel weight. Changes are year on year. See <a href="/guides/how-to-read-a-position-report">how to read a Position Report</a>.</p>
+  </main>
+</Base>
+<script>
+  const t = document.querySelector<HTMLElement>('.toggle');
+  if (t) { t.hidden = false; t.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => { const u = b.dataset.u!; t.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll<HTMLElement>('[data-lb]').forEach((e) => { e.textContent = u === 'lb' ? e.dataset.lb! : e.dataset.t!; }); })); }
+</script>

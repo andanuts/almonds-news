@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { getNews } from '../lib/posts.js';
+---
+<Base title="Almond news" description="All almond market news: California Position Reports, crop, acreage, exports, tariffs and other origins." crumbs={[{ name: 'News', url: '/news' }]}><main class="wrap" style="padding-top:24px"><h1>Almond news</h1><p class="stand">Everything we have published, newest first.</p><div class="grid" style="margin-top:32px">{getNews().map((p) => <Card post={p} />)}</div></main></Base>

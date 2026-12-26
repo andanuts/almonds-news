@@ -1,0 +1,10 @@
+---
+import C from '../data/calendar.json';
+import { fmtDate } from '../lib/posts.js';
+---
+<section class="next" data-reports={JSON.stringify(C.reports)}><h2>Next Position Report</h2><p class="d">{fmtDate(new Date(C.reports[0][0]))}</p><p>Covers <span class="m">{C.reports[0][1]}</span></p><p><a href="/data#calendar">Full calendar</a></p></section>
+<script>
+  const box = document.querySelector<HTMLElement>('.next[data-reports]');
+  if (box) { const now = new Date().toISOString().slice(0, 10); const n = (JSON.parse(box.dataset.reports!) as string[][]).find((r) => r[0] >= now);
+    if (n) { box.querySelector('.d')!.textContent = new Date(n[0]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); box.querySelector('.m')!.textContent = n[1]; } }
+</script>

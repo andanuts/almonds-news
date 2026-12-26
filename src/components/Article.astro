@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import Chart from './Chart.astro';
+import NextReport from './NextReport.astro';
+import { getImg } from '../lib/img.js';
+import { getPosts, getGuides, fmtDate } from '../lib/posts.js';
+import { SITE, SECTIONS, AUTHORS } from '../lib/site.js';
+const { post } = Astro.props;
+const sec = SECTIONS[post.section], a = AUTHORS[post.author];
+const others = getPosts().filter((p) => p !== post);
+const related = [...others.filter((p) => p.section === post.section), ...others.filter((p) => p.section !== post.section && p.origin === post.origin), ...getGuides().filter((p) => p !== post)].filter((p, i, l) => l.indexOf(p) === i).slice(0, 4);
+const img = post.image && getImg(post.image);
+const ld = [{ '@type': post.kind === 'news' ? 'NewsArticle' : 'Article', headline: post.title, description: post.summary, datePublished: post.date.toISOString(), dateModified: post.updatedDate.toISOString(), inLanguage: 'en', articleSection: sec.name, mainEntityOfPage: `${SITE.url}${post.url}`, isAccessibleForFree: true, author: { '@type': 'Person', name: a.name, url: `${SITE.url}/author/${post.author}` }, publisher: { '@id': `${SITE.url}/#org` }, image: img ? [new URL(img.src, SITE.url).href] : [`${SITE.url}/og.png`], citation: post.sources?.map((s) => s.url) }];
+---
+<Base title={post.seoTitle || post.title} description={post.summary} type="article" image={img ? img.src : undefined} jsonld={ld} crumbs={[{ name: sec.name, url: `/section/${post.section}` }, { name: post.title, url: post.url }]}>
+  <div class="wrap cols">
+    <main>
+      <h1>{post.title}</h1>
+      <p class="stand">{post.summary}</p>
+      <p class="by">By <a href={`/author/${post.author}`}><strong>{a.name}</strong></a>. {post.kind === 'guides' ? 'Last updated' : 'Published'} <time datetime={post.updatedDate.toISOString()}>{fmtDate(post.updatedDate)}</time>{post.sponsor && <strong>. Sponsored by {post.sponsor}</strong>}</p>
+      {post.image && <Photo k={post.image} eager />}
+      {post.points && <section class="short"><h2>In short</h2><ul>{post.points.map((p) => <li>{p}</li>)}</ul></section>}
+      <div class:list={['prose', post.kind === 'guides' && 'guide']}>{post.parts.map((p, i) => i % 2 ? <Chart name={p} /> : <Fragment set:html={p} />)}</div>
+      {post.sources && <section class="sources"><h2>Sources</h2><ul>{post.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
+    </main>
+    <aside><NextReport /><section class="side"><h2>Go further</h2><ul>{related.map((p) => <li><a href={p.url}>{p.title}</a></li>)}<li><a href="/data">California almonds in figures</a></li></ul></section></aside>
+  </div>
+</Base>

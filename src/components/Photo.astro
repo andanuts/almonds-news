@@ -1,0 +1,6 @@
+---
+import { getImg } from '../lib/img.js';
+const { k, eager = false } = Astro.props;
+const i = getImg(k);
+---
+{i && <figure class="photo"><img src={i.src} srcset={i.srcset} sizes="(max-width:820px) 100vw, 780px" width="1280" height={i.height} alt={i.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /><figcaption>{i.alt}. Photo: <a href={i.page} rel="noopener">{i.credit}</a>, {i.licurl ? <a href={i.licurl} rel="noopener license">{i.lic}</a> : 'public domain'}</figcaption></figure>}

@@ -1,0 +1,6 @@
+---
+import Article from '../../components/Article.astro';
+import { getPosts } from '../../lib/posts.js';
+export function getStaticPaths() { return getPosts().filter((p) => p.kind === 'guides').map((post) => ({ params: { slug: post.slug }, props: { post } })); }
+---
+<Article post={Astro.props.post} />

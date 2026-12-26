@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { getPosts } from '../../lib/posts.js';
+import { SECTIONS } from '../../lib/site.js';
+export function getStaticPaths() { return Object.entries(SECTIONS).map(([slug, s]) => ({ params: { slug }, props: { s, slug } })); }
+const { s, slug } = Astro.props;
+const posts = getPosts().filter((p) => p.section === slug || p.also?.includes(slug));
+---
+<Base title={`${s.name}: almonds`} description={s.intro} noindex={!posts.length} crumbs={[{ name: s.name, url: `/section/${slug}` }]}><main class="wrap" style="padding-top:24px"><h1>{s.name}</h1><p class="stand" style="max-width:62ch">{s.intro}</p><div class="grid" style="margin-top:32px">{posts.map((p) => <Card post={p} />)}</div></main></Base>

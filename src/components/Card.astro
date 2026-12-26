@@ -1,0 +1,5 @@
+---
+import { SECTIONS } from '../lib/site.js';
+const { post } = Astro.props;
+---
+<article class:list={['card', post.origin !== 'California' && 'other']}><p class="kick">{post.origin}, {SECTIONS[post.section].name.toLowerCase()}</p><h3><a href={post.url}>{post.title}</a></h3><p>{post.summary}</p></article>

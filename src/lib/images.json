@@ -1,0 +1,9 @@
+{
+  "bloom": { "f": "HickmanAlmondOrchardInSpring.jpg", "alt": "Almond orchard in bloom in Hickman, California", "credit": "Andrewthompson10", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "w": 3072, "h": 2304 },
+  "bees": { "f": "Beekeepers_inspect_their_colonies_in_a_California_almond_orchard.jpg", "alt": "Beekeepers inspecting hives in a California almond orchard", "credit": "Louisa Hooven, Oregon State University", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "w": 1500, "h": 1074 },
+  "irrigation": { "f": "NRCSCA06014_-_California_(973)(NRCS_Photo_Gallery).jpg", "alt": "Micro-irrigation in a California almond orchard", "credit": "USDA Natural Resources Conservation Service", "lic": "Public domain", "w": 2100, "h": 1500 },
+  "hullsplit": { "f": "NRCSCA06013_-_California_(971)(NRCS_Photo_Gallery).jpg", "alt": "Ripe almonds splitting their hulls on a California tree", "credit": "USDA Natural Resources Conservation Service", "lic": "Public domain", "w": 2100, "h": 1500 },
+  "windrow": { "f": "NRCSCA06157_-_California_(1205)(NRCS_Photo_Gallery).jpg", "alt": "Harvested almonds in a windrow on a California orchard floor", "credit": "USDA Natural Resources Conservation Service", "lic": "Public domain", "w": 2100, "h": 1500 },
+  "orchard": { "f": "AlmondorchardWintonCA08.jpg", "alt": "Almond orchard before harvest in Winton, California", "credit": "Nehrams2020", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "w": 2832, "h": 2128 },
+  "forms": { "f": "Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg", "alt": "An almond inshell, cracked open, shelled and blanched", "credit": "Ivar Leidus", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "w": 6000, "h": 4000 }
+}

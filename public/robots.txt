@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://almonds.news/sitemap-index.xml
+Sitemap: https://almonds.news/news-sitemap.xml

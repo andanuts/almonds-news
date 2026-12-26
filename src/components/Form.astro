@@ -1,0 +1,11 @@
+---
+import { SITE } from '../lib/site.js';
+const { subject, submit = 'Send' } = Astro.props;
+---
+<form class="form" method="post" action="https://api.web3forms.com/submit">
+  <input type="hidden" name="access_key" value={SITE.formKey} /><input type="hidden" name="subject" value={`[Almonds.news] ${subject}`} /><input type="hidden" name="from_name" value={SITE.name} /><input type="hidden" name="redirect" value={`${SITE.url}/thanks`} />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+  <slot />
+  <label class="check"><input type="checkbox" name="consent" value="yes" required /><span>I agree that Almonds.news uses these details to answer me, as described in the <a href="/privacy">privacy page</a>.</span></label>
+  <button class="btn" type="submit">{submit}</button>
+</form>

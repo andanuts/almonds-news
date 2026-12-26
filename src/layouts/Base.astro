@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '../styles/global.css';
+import { SITE, NAV } from '../lib/site.js';
+const { title, description = SITE.description, type = 'website', image = '/og.png', jsonld = [], crumbs = [], noindex = false, signup = true } = Astro.props;
+const abs = (u) => new URL(u, SITE.url).href;
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+const canonical = abs(here);
+const org = { '@type': 'NewsMediaOrganization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: abs('/logo.png'), email: SITE.email, publishingPrinciples: abs('/how-we-work'), correctionsPolicy: abs('/how-we-work'), founder: { '@type': 'Person', name: 'Med Adel', url: abs('/author/med-adel') } };
+const graph = { '@context': 'https://schema.org', '@graph': [org, { '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: SITE.url, inLanguage: 'en', publisher: { '@id': `${SITE.url}/#org` } }, ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', url: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.url) })) }] : []), ...jsonld] };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title || `${SITE.name}: ${SITE.tagline}`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={abs(image)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1f4d2b" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="head"><div class="wrap">
+    <a class="brand" href="/"><svg width="25" height="31" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 1C22 9 25 16 23 23 21 29 17 31 13 31 9 31 5 29 3 23 1 16 4 9 13 1Z" fill="#8a5a34"/><path d="M13 7V26M8.5 13C7.5 17 8 21 9.5 24.5M17.5 13C18.5 17 18 21 16.5 24.5" stroke="#e9d3b8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>Almonds.news</span></a>
+    <nav class="nav" aria-label="Main">{NAV.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}</nav>
+  </div></header>
+  {crumbs.length > 0 && <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map((c, i) => <> / {i < crumbs.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</>)}</nav>}
+  <div id="main"><slot /></div>
+  {signup && <section class="signup"><div class="wrap">
+    <div><h2>Get the report the evening it comes out</h2><p>One email per Position Report, plus alerts on crops, frost and tariffs.</p></div>
+    <form method="post" action="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value={SITE.formKey} /><input type="hidden" name="subject" value="[Almonds.news] Newsletter sign-up" /><input type="hidden" name="from_name" value={SITE.name} /><input type="hidden" name="redirect" value={abs('/thanks')} /><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+      <label>Work email<input type="email" name="email" required autocomplete="email" /></label><button class="btn bloom" type="submit">Subscribe</button>
+      <p class="fine">Used only for these emails. Ask us to stop at any time. <a href="/privacy">Privacy</a></p>
+    </form>
+  </div></section>}
+  <footer class="foot"><div class="wrap">
+    <nav aria-label="Footer"><a href="/about">About</a><a href="/how-we-work">How we work</a><a href="/partnerships">Partnerships</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a></nav>
+    <span>A project by <a href="/author/med-adel">Med Adel</a></span>
+  </div></footer>
+</body>
+</html>

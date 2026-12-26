@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Form from '../components/Form.astro';
+---
+<Base title="Partnerships" description="Contribute an article, share data or sponsor Almonds.news."  crumbs={[{ name: 'Partnerships', url: '/partnerships' }]}><main class="wrap"><div class="page">
+<h1>Partnerships</h1>
+<p class="stand">We welcome people who know the trade: growers, hullers, processors, importers, laboratories, carriers and researchers.</p>
+<h2>Ways to take part</h2>
+<ul><li><strong>Share information:</strong> crop conditions, market reports, export rules in your country.</li><li><strong>Write for us:</strong> a signed guest article on a subject you know well.</li><li><strong>Sponsor:</strong> a report, a section or the newsletter, always labelled as sponsored.</li><li><strong>Other ideas:</strong> events, data, translations.</li></ul>
+<Form subject="Partnership" submit="Send proposal">
+<label>Name<input name="name" required autocomplete="name" /></label>
+<label>Company<input name="company" autocomplete="organization" /></label>
+<label>Country<input name="country" autocomplete="country-name" /></label>
+<label>Work email<input type="email" name="email" required autocomplete="email" /></label>
+<label>Type of partnership<select name="type"><option>Share information</option><option>Write a guest article</option><option>Sponsorship</option><option>Other</option></select></label>
+<label>Your proposal<textarea name="message" rows="6" required></textarea></label>
+</Form>
+</div></main></Base>

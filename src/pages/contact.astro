@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Form from '../components/Form.astro';
+---
+<Base title="Contact" description="Write to the editor of Almonds.news."  crumbs={[{ name: 'Contact', url: '/contact' }]}><main class="wrap"><div class="page">
+<h1>Contact</h1>
+<p class="stand">A question, a correction or a piece of news? Write to <a href="mailto:info@almonds.news">info@almonds.news</a> or use the form.</p>
+<Form subject="Contact">
+<label>Name<input name="name" required autocomplete="name" /></label>
+<label>Email<input type="email" name="email" required autocomplete="email" /></label>
+<label>Message<textarea name="message" rows="7" required></textarea></label>
+</Form>
+</div></main></Base>

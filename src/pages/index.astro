@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Chart from '../components/Chart.astro';
+import D from '../data/position-report.json';
+import C from '../data/calendar.json';
+import W from '../data/world.json';
+import { getImg } from '../lib/img.js';
+import { getNews, getGuides } from '../lib/posts.js';
+import { mlb, tonnes, updown } from '../lib/format.js';
+const news = getNews(), lead = news.find((p) => p.lead) || news[0], hero = getImg('bloom');
+const fig = [[`${D.month.split(' ')[0]} shipments`, D.shipments], [`${D.month.split(' ')[0]} exports`, D.exports], ['Shipped since August 1', D.ytd], ['Uncommitted inventory', D.uncommitted]];
+const products = [['inshell-or-kernels', 'Inshell or kernels', 'Two forms, two sets of buyers', '#c79a66', '#96683a'], ['california-almond-varieties', 'Varieties', 'Nonpareil, Monterey, Independence, Carmel and the rest', '#8a5a34', '#d8b48c'], ['processed-almonds', 'Processed', 'Blanched, sliced, slivered, meal and paste', '#fffaf0', '#d9c3a2'], ['almond-sizes-and-grades', 'Sizes and grades', 'What 23/25 and Extra No. 1 mean', '#8a5a34', '#d8b48c']];
+---
+<Base>
+  <section class="hero"><img src={hero.src} srcset={hero.srcset} sizes="100vw" width="1280" height={hero.height} alt={hero.alt} fetchpriority="high" />
+    <div class="wrap"><div class="hero-card"><p class="kick">{lead.kicker || 'Latest'}</p><h1>{lead.title}</h1><p>{lead.summary}</p><a class="btn light" href={lead.url}>Read the report</a></div></div></section>
+  <section class="figures" aria-label="Key figures"><div class="wrap"><dl>{fig.map(([n, v]) => <div><dt>{n}</dt><dd><b>{mlb(v.now)}M lb</b>{tonnes(v.now)} t, {updown(v.now, v.before)}</dd></div>)}<div><dt>Next Position Report</dt><dd><b data-next={JSON.stringify(C.reports)}>Jan 12</b><span data-month>{C.reports[0][1]} figures</span></dd></div></dl>
+    <p class="src">Source: <a href={D.source} rel="noopener">Almond Board of California, {D.month}</a>. Changes are year on year. Photo: <a href={hero.page} rel="noopener">{hero.credit}</a>, <a href={hero.licurl} rel="noopener license">{hero.lic}</a></p></div></section>
+  <main class="wrap">
+    <section class="block"><h2>Latest news</h2><div class="grid">{news.filter((p) => p !== lead).slice(0, 6).map((p) => <Card post={p} />)}</div></section>
+    <section class="block"><h2>Where the world's almonds come from</h2><p style="margin:-12px 0 0">Forecast {W.seasons.at(-1)} production, in tonnes of kernels.</p><Chart name="world" /><p class="src">Source: <a href={W.source} rel="noopener">USDA Foreign Agricultural Service, October 2026</a>. <a href="/guides/where-almonds-are-grown">All origins, season by season</a></p></section>
+    <section class="block"><h2>Know the product</h2><div class="product-row">{products.filter(([s]) => getGuides().some((g) => g.slug === s)).map(([s, n, d, f, l]) => <a class="product" href={`/guides/${s}`}><svg width="46" height="58" viewBox="0 0 62 78" aria-hidden="true"><path d="M31 6C48 22 55 40 51 56 48 68 40 73 31 73 22 73 14 68 11 56 7 40 14 22 31 6Z" fill={f} stroke={l} stroke-width="2"/><path d="M31 20V63M21 34C18 43 19 52 23 60M41 34C44 43 43 52 39 60" stroke={l} stroke-width="2" fill="none" stroke-linecap="round"/></svg><span><strong>{n}</strong>{d}</span></a>)}</div></section>
+  </main>
+</Base>
+<script>
+  const el = document.querySelector<HTMLElement>('[data-next]');
+  if (el) { const now = new Date().toISOString().slice(0, 10); const n = (JSON.parse(el.dataset.next!) as string[][]).find((r) => r[0] >= now);
+    if (n) { el.textContent = new Date(n[0]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); document.querySelector('[data-month]')!.textContent = `${n[1]} figures`; } }
+</script>

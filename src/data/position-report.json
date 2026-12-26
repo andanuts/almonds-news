@@ -1,0 +1,20 @@
+{
+  "month": "November 2026",
+  "released": "2026-12-11",
+  "season": "2026/27",
+  "previousSeason": "2025/26",
+  "period": "August 1 to November 30, 2026",
+  "source": "https://www.almonds.org/sites/default/files/2026-12/2026.11_PosRpt_0970.pdf",
+  "shipments": { "now": 211460706, "before": 220524641 },
+  "exports": { "now": 165278083, "before": 173185571 },
+  "domestic": { "now": 46182623, "before": 47339070 },
+  "receipts": { "now": 2298868678, "before": 2187599257 },
+  "ytd": { "now": 884751655, "before": 824816500 },
+  "ytdExports": { "now": 700396245, "before": 631286019 },
+  "commitments": { "now": 481902805, "before": 545289841 },
+  "uncommitted": { "now": 1356891982, "before": 1257547231 },
+  "monthly": [["August", 157.8, 190.1], ["September", 197.3, 232.6], ["October", 249.2, 250.7], ["November", 220.5, 211.5]],
+  "destinations": [["India", 99013823, 189288839], ["Turkey", 48907609, 52938858], ["United Arab Emirates", 62488624, 42033665], ["Spain", 58203092, 40842227], ["Netherlands", 29102897, 35543882], ["Pakistan", 7106262, 35043688], ["Vietnam", 42523317, 29319674], ["Germany", 23324775, 27561884], ["Japan", 20538249, 26369480], ["Italy", 32172067, 25794165]],
+  "regions": [["Asia-Pacific, India included", 222938322, 343098934], ["Europe", 194208097, 174570287], ["Middle East and Africa", 170115042, 136770038], ["Americas, outside the US", 44024558, 45956986]],
+  "varieties": [["Nonpareil", 39.3], ["Monterey", 18.7], ["Independence", 18.0], ["Butte/Padre", 3.9], ["Wood Colony", 3.7], ["Aldrich", 3.7], ["Carmel", 2.5]]
+}
