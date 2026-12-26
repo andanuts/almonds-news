@@ -1,7 +1,7 @@
 ---
 review: true
 title: "How big is California's 2026 almond crop?"
-summary: "The official forecast says 2.7 billion pounds. The trade now works with 2.5 to 2.6 billion. The January report should narrow the gap."
+summary: "The official forecast says 2.7 billion pounds. Handlers such as ofi and RPAC now work with 2.5 to 2.6 billion. The January report should narrow the gap."
 date: 2026-12-26
 order: 7
 section: crop-and-weather
@@ -13,7 +13,7 @@ sources:
   - { name: "ofi, market update, November 16, 2026", url: "https://shop.ofi.com/almond-update-november-16-2026" }
   - { name: "RPAC, market update, December 2026", url: "https://www.rpacalmonds.com/marketnews/202612" }
 ---
-In May, USDA's statistics service put the 2026 crop at 2.7 billion pounds, 1% below 2025. That number still appears in the Position Report. Few people in the trade use it any more.
+In May, USDA's statistics service put the 2026 crop at 2.7 billion pounds, 1% below 2025. That number still appears in the Position Report. Two of the companies that handle the crop now work with less.
 
 | Source | Date | 2026 crop, billion lb |
 | --- | --- | --- |
