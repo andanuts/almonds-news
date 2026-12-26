@@ -1,5 +1,4 @@
 ---
-review: true
 title: "Spain forecasts a record almond harvest for 2026/27"
 summary: "The agriculture ministry expects 462,673 tonnes in shell, 2.7% more than last season and a third above the five-year average."
 date: 2026-12-26

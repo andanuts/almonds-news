@@ -1,5 +1,4 @@
 ---
-review: true
 title: "US almonds enter the EU duty-free, within a quota"
 summary: "Since July 1, 2026, eligible US nuts pay no EU duty up to 500,000 tonnes a year. No special origin certificate is required."
 date: 2026-12-26

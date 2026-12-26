@@ -1,5 +1,4 @@
 ---
-review: true
 title: "How big is California's 2026 almond crop?"
 summary: "The official forecast says 2.7 billion pounds. Handlers such as ofi and RPAC now work with 2.5 to 2.6 billion. The January report should narrow the gap."
 date: 2026-12-26
