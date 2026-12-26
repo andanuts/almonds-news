@@ -1,14 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import Chart from '../components/Chart.astro';
-import D from '../data/position-report.json';
+import { getReport, LATEST } from '../lib/report.js';
 import C from '../data/calendar.json';
 import { fmtDate } from '../lib/posts.js';
 import { mlb, kt, pct, updown } from '../lib/format.js';
 import { SITE } from '../lib/site.js';
+const D = getReport();
+const [yy, mm] = LATEST.split('-').map(Number);
+const coverage = `${D.season.slice(0, 4)}-08-01/${new Date(Date.UTC(yy, mm, 0)).toISOString().slice(0, 10)}`;
 const top = [['Crop receipts', D.receipts], ['Total shipments', D.ytd], ['Commitments', D.commitments], ['Uncommitted inventory', D.uncommitted]];
 const share = Math.round(D.destinations[0][2] / D.ytdExports.now * 100);
-const ld = [{ '@type': 'Dataset', name: `California almond shipments, exports and inventory, ${D.season}`, description: `Receipts, shipments, commitments, inventory and export destinations for California almonds, ${D.period}.`, url: `${SITE.url}/data`, temporalCoverage: '2026-08-01/2026-11-30', dateModified: D.released, creator: { '@type': 'Organization', name: 'Almond Board of California' }, publisher: { '@id': `${SITE.url}/#org` }, isBasedOn: D.source, spatialCoverage: 'California, United States', isAccessibleForFree: true }];
+const ld = [{ '@type': 'Dataset', name: `California almond shipments, exports and inventory, ${D.season}`, description: `Receipts, shipments, commitments, inventory and export destinations for California almonds, ${D.period}.`, url: `${SITE.url}/data`, temporalCoverage: coverage, dateModified: D.released, creator: { '@type': 'Organization', name: 'Almond Board of California' }, publisher: { '@id': `${SITE.url}/#org` }, isBasedOn: D.source, spatialCoverage: 'California, United States', isAccessibleForFree: true }];
 ---
 <Base title="California almonds in figures: shipments, exports, inventory" description={`California almond receipts, shipments, commitments, inventory and top export markets, ${D.month}, in pounds and tonnes.`} jsonld={ld} crumbs={[{ name: 'Data', url: '/data' }]}>
   <main class="wrap" style="padding-top:24px">

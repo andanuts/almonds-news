@@ -6,6 +6,7 @@ order: 3
 section: trade-and-tariffs
 also: [market-reports]
 origin: California
+report: 2026-11
 image: windrow
 sources:
   - { name: "Almond Board of California, November 2026 Position Report", url: "https://www.almonds.org/sites/default/files/2026-12/2026.11_PosRpt_0970.pdf" }

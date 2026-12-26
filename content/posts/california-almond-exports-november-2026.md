@@ -10,6 +10,7 @@ section: market-reports
 also: [trade-and-tariffs]
 origin: California
 image: orchard
+report: 2026-11
 points:
   - "Exports: 165.3 million pounds, down 4.6%, the first year-on-year drop of 2026/27."
   - "New sales: 167.1 million pounds, down 18.2%."

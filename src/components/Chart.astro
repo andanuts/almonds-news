@@ -1,15 +1,17 @@
 ---
-import D from '../data/position-report.json';
+import { getReport } from '../lib/report.js';
 import W from '../data/world.json';
 import { mlb, pct } from '../lib/format.js';
-const { name } = Astro.props;
+const { name, report } = Astro.props;
+const D = getReport(report);
+const many = D.monthly.length > 6; // late in the season: short month names, figures on the current season only
 const H = 230, max = 262;
-const x0 = 36, step = 190;
+const x0 = 36;
 ---
 {name === 'monthly' && <figure class="chart"><figcaption>Monthly shipments, million pounds</figcaption>
   <div class="legend"><span><i style="background:var(--tan)"></i>{D.previousSeason}</span><span><i style="background:var(--leaf2)"></i>{D.season}</span></div>
   <svg viewBox="0 0 760 300" role="img" aria-label={`Monthly shipments in million pounds. ${D.monthly.map(([m, a, b]) => `${m}: ${a} then ${b}`).join(', ')}`}><path d="M0 262H760" stroke="#9fae97"/>
-  {D.monthly.map(([m, a, b], i) => { const x = x0 + i * (720 / D.monthly.length), w = Math.min(54, 270 / D.monthly.length), top = Math.max(...D.monthly.flatMap((r) => r.slice(1))); const ha = a / top * H, hb = b / top * H; return <g font-size="15" text-anchor="middle" fill="#1b2a1e"><rect x={x} y={max - ha} width={w} height={ha} rx="3" fill="#c9b79c"><title>{`${m}, ${D.previousSeason}: ${a}`}</title></rect><rect x={x + w + 3} y={max - hb} width={w} height={hb} rx="3" fill="#2f6b33"><title>{`${m}, ${D.season}: ${b}`}</title></rect><text x={x + w / 2} y={max - ha - 8}>{a.toFixed(1)}</text><text x={x + w * 1.5 + 3} y={max - hb - 8} font-weight="700">{b.toFixed(1)}</text><text x={x + w + 1.5} y="286">{m}</text></g>; })}</svg></figure>}
+  {D.monthly.map(([m, a, b], i) => { const x = x0 + i * (720 / D.monthly.length), w = Math.min(54, 270 / D.monthly.length), top = Math.max(...D.monthly.flatMap((r) => r.slice(1))); const ha = a / top * H, hb = b / top * H; return <g font-size="15" text-anchor="middle" fill="#1b2a1e"><rect x={x} y={max - ha} width={w} height={ha} rx="3" fill="#c9b79c"><title>{`${m}, ${D.previousSeason}: ${a}`}</title></rect><rect x={x + w + 3} y={max - hb} width={w} height={hb} rx="3" fill="#2f6b33"><title>{`${m}, ${D.season}: ${b}`}</title></rect>{!many && <text x={x + w / 2} y={max - ha - 8}>{a.toFixed(1)}</text>}<text x={x + w * 1.5 + 3} y={max - hb - 8} font-weight="700">{b.toFixed(1)}</text><text x={x + w + 1.5} y="286">{many ? m.slice(0, 3) : m}</text></g>; })}</svg></figure>}
 {(name === 'regions' || name === 'destinations') && <div class="scroll"><table><thead><tr><th scope="col">Since August 1, million lb</th><th scope="col">{D.previousSeason}</th><th scope="col">{D.season}</th><th scope="col">Change</th></tr></thead><tbody>{D[name].map(([n, a, b]) => <tr><th scope="row">{n}</th><td>{mlb(a)}</td><td>{mlb(b)}</td><td><strong>{pct(b, a)}</strong></td></tr>)}</tbody></table></div>}
 {name === 'varieties' && <ul class="bars">{D.varieties.map(([n, v]) => <li><b>{n}</b><span><i style={`width:${v / D.varieties[0][1] * 78}%`}></i>{v.toFixed(1)}%</span></li>)}</ul>}
 {name === 'world' && <ul class="bars">{W.production.map((r) => <li><b>{r[0]}</b><span><i style={`width:${r.at(-1) / W.production[0].at(-1) * 74}%`}></i>{r.at(-1).toLocaleString('en-US')}</span></li>)}</ul>}

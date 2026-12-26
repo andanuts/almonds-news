@@ -21,7 +21,7 @@ const ld = [{ '@type': post.kind === 'news' ? 'NewsArticle' : 'Article', headlin
       <p class="by">By <a href={`/author/${post.author}`}><strong>{a.name}</strong></a>. {post.kind === 'guides' ? 'Last updated' : 'Published'} <time datetime={post.updatedDate.toISOString()}>{fmtDate(post.updatedDate)}</time>{post.sponsor && <strong>. Sponsored by {post.sponsor}</strong>}<span class="made"><a href="/how-we-work">Compiled with AI tools</a></span></p>
       {post.image && <Photo k={post.image} eager />}
       {post.points && <section class="short"><h2>In short</h2><ul>{post.points.map((p) => <li>{p}</li>)}</ul></section>}
-      <div class:list={['prose', post.kind === 'guides' && 'guide']}>{post.parts.map((p, i) => i % 2 ? <Chart name={p} /> : <Fragment set:html={p} />)}</div>
+      <div class:list={['prose', post.kind === 'guides' && 'guide']}>{post.parts.map((p, i) => i % 2 ? <Chart name={p} report={post.report} /> : <Fragment set:html={p} />)}</div>
       {post.sources && <section class="sources"><h2>Sources</h2><ul>{post.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
     </main>
     <aside><NextReport /><section class="side"><h2>Go further</h2><ul>{related.map((p) => <li><a href={p.url}>{p.title}</a></li>)}<li><a href="/data">California almonds in figures</a></li></ul></section></aside>

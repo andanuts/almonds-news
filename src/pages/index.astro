@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Chart from '../components/Chart.astro';
-import D from '../data/position-report.json';
+import { getReport } from '../lib/report.js';
 import C from '../data/calendar.json';
 import W from '../data/world.json';
 import { getImg } from '../lib/img.js';
 import { getNews, getGuides } from '../lib/posts.js';
 import { mlb, tonnes, updown } from '../lib/format.js';
+const D = getReport();
 const news = getNews(), lead = news.find((p) => p.lead) || news[0], hero = getImg('bloom');
 const fig = [[`${D.month.split(' ')[0]} shipments`, D.shipments], [`${D.month.split(' ')[0]} exports`, D.exports], ['Shipped since August 1', D.ytd], ['Uncommitted inventory', D.uncommitted]];
 const products = [['inshell-or-kernels', 'Inshell or kernels', 'Two forms, two sets of buyers', '#c79a66', '#96683a'], ['california-almond-varieties', 'Varieties', 'Nonpareil, Monterey, Independence, Carmel and the rest', '#8a5a34', '#d8b48c'], ['processed-almonds', 'Processed', 'Blanched, sliced, slivered, meal and paste', '#fffaf0', '#d9c3a2'], ['almond-sizes-and-grades', 'Sizes and grades', 'What 23/25 and Extra No. 1 mean', '#8a5a34', '#d8b48c']];
